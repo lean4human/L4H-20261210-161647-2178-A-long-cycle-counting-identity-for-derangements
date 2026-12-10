@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $D_n$ be the number of derangements of $\\{1,\\dots,n\\}$ ($D_0=1$, $D_1=0$) and $T(n,k)$ the number of those with no cycle of length $k$. If $2\\le k\\le n$ and $2k>n$, then $D_n-T(n,k)=\\binom nk(k-1)!\\,D_{n-k}=\\frac{n!}{k\\,(n-k)!}D_{n-k}$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n-- Source (note.tex, §1): D_n is the number of derangements of {1,…,n}\n-- (D_0 = 1 and D_1 = 0 hold automatically for this definition).\nnoncomputable def derangementCount (n : ℕ) : ℕ :=\n  Nat.card {σ : Equiv.Perm (Fin n) // ∀ x, σ x ≠ x}\n\n-- Source (note.tex, §1): for 2 ≤ k ≤ n, T(n,k) counts the derangements of\n-- {1,…,n} having no cycle of length k (`cycleType` lists cycle lengths ≥ 2).\nnoncomputable def A378495T (n k : ℕ) : ℕ :=\n  Nat.card {σ : Equiv.Perm (Fin n) // (∀ x, σ x ≠ x) ∧ k ∉ σ.cycleType}\n\ndef wishpool_target_prop : Prop :=\n  ∀ n k : ℕ, 2 ≤ k → k ≤ n → n < 2 * k →\n    ((derangementCount n : ℚ) - A378495T n k\n        = (n.choose k : ℚ) * ((k - 1).factorial : ℚ) * derangementCount (n - k)) ∧\n    ((derangementCount n : ℚ) - A378495T n k\n        = (n.factorial : ℚ) / ((k : ℚ) * ((n - k).factorial : ℚ)) * derangementCount (n - k))\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-252732418695697c4736f57da6a9ba4d072931ad",
+  "reading": {
+    "en": {
+      "contribution": "When $2k>n$ a permutation has at most one $k$-cycle. So one counts derangements containing a $k$-cycle by choosing its $k$ points, arranging them in $(k-1)!$ ways, and deranging the remaining $n-k$ points. The case $2k=n$ is excluded because two $k$-cycles are then possible.",
+      "credit": "Proved in this note by Haobo Ma and Wenlin Zhang, by direct cycle decomposition, following the approach the note attributes to Su and Kallat.",
+      "motivation": "A single count of derangements containing a long cycle yields the last columns of the table of $T(n,k)$, which is what both difference conjectures concern.",
+      "statement": "Let $D_n$ be the number of derangements of $\\{1,\\dots,n\\}$ ($D_0=1$, $D_1=0$) and $T(n,k)$ the number of those with no cycle of length $k$. If $2\\le k\\le n$ and $2k>n$, then $D_n-T(n,k)=\\binom nk(k-1)!\\,D_{n-k}=\\frac{n!}{k\\,(n-k)!}D_{n-k}$.",
+      "title": "A long-cycle counting identity for derangements"
+    },
+    "zh": {
+      "contribution": "当 $2k>n$ 时,置换至多有一个 $k$-轮换。因此含 $k$-轮换的错排可这样计数:选出其 $k$ 个点,排成轮换有 $(k-1)!$ 种,其余 $n-k$ 个点做错排。$2k=n$ 的情形被排除,因为此时可能出现两个 $k$-轮换。",
+      "credit": "由本文作者 Haobo Ma 与 Wenlin Zhang 通过直接的轮换分解证明,方法与本文所述 Su 和 Kallat 的做法一致。",
+      "motivation": "只需一次对含长轮换的错排的计数,就能得到 $T(n,k)$ 表的最后几列,而两个差猜想正是关于这几列的。",
+      "statement": "设 $D_n$ 为 $\\{1,\\dots,n\\}$ 的错排数($D_0=1$,$D_1=0$),$T(n,k)$ 为其中不含长度为 $k$ 的轮换的个数。若 $2\\le k\\le n$ 且 $2k>n$,则 $D_n-T(n,k)=\\binom nk(k-1)!\\,D_{n-k}=\\frac{n!}{k\\,(n-k)!}D_{n-k}$。",
+      "title": "错排的长轮换计数恒等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-161647-2178-A-long-cycle-counting-identity-for-derangements",
+  "review_scope": {
+    "boundary_cases": "$k=n$ included (gives $D_n-T(n,n)=(n-1)!$ using $D_0=1$); $k=n-1$ gives $0$ via $D_1=0$; $2k=n$ excluded (two $k$-cycles possible).",
+    "correspondence": {
+      "conclusion": "$D_n-T(n,k)=\\binom nk(k-1)!D_{n-k}=\\frac{n!}{k(n-k)!}D_{n-k}$.",
+      "correspondence": "`derangementCount n` counts fixed-point-free permutations of `Fin n`. It automatically gives D_0 = 1 (the empty permutation) and D_1 = 0, as the source stipulates, and T is defined as in c1. The hypotheses `2 ≤ k → k ≤ n → n < 2 * k` are exactly the Lemma's '2 ≤ k ≤ n and 2k > n'. Both displayed equalities are stated in ℚ: C(n,k)(k-1)! D_{n-k} and n!/(k (n-k)!) D_{n-k}, and the ℕ subtractions k-1 and n-k are exact under the hypotheses. Boundary cases k=n (via D_0) and k=n-1 (via D_1=0) fall under the hypotheses exactly as in the source. The case 2k=n is correctly excluded. The fields are accurate.",
+      "definitions": "$D_n$ is the number of derangements of $\\{1,\\dots,n\\}$ ($D_0=1$, $D_1=0$). $T(n,k)$ ($2\\le k\\le n$) is the number of derangements of $\\{1,\\dots,n\\}$ with no cycle of length $k$.",
+      "hypotheses": "$2\\le k\\le n$ and $2k>n$.",
+      "reviewer": "site-review-CVrPbm4t2N2DeuvrcgKBreW2dd3seRYvpAg_GBYQJeg",
+      "scope": "Original curated target direct-28c7b9585fa2b42fda576242 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Let $D_n$ be the number of derangements of $\\{1,\\dots,n\\}$ ($D_0=1$, $D_1=0$) and $T(n,k)$ the number of those with no cycle of length $k$. If $2\\le k\\le n$ and $2k>n$, then $D_n-T(n,k)=\\binom nk(k-1)!\\,D_{n-k}=\\frac{n!}{k\\,(n-k)!}D_{n-k}$."
+    },
+    "dependencies": "Elementary counting: a permutation of $n$ points has at most one $k$-cycle when $2k>n$.",
+    "domains": "$n,k$ natural numbers; identities are read in $\\mathbb{Q}$.",
+    "nonvacuity": "E.g. $n=5,k=3$: $D_5=44$, $T(5,3)=24$, and $\\binom53 2! D_2=20$ (source table).",
+    "preparer": "site-publication-252732418695697c4736f57da6a9ba4d072931ad",
+    "reviewer": "site-review-CVrPbm4t2N2DeuvrcgKBreW2dd3seRYvpAg_GBYQJeg",
+    "source_sha256": "f8aef5241b21990de90db3fbe16718c130ccf3e03b1f63f00c3c330adca7dcd1",
+    "target_digest": "214c2d321ce4cbc2d2303b56cbda4c535e179b91a7fb8328de7dc0a190589e13"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 37–39, 80–84",
+    "path": "README.md",
+    "prior_credit": "Proved in this note by Haobo Ma and Wenlin Zhang, by direct cycle decomposition, following the approach the note attributes to Su and Kallat.",
+    "revision": "252732418695697c4736f57da6a9ba4d072931ad",
+    "sha256": "f8aef5241b21990de90db3fbe16718c130ccf3e03b1f63f00c3c330adca7dcd1"
+  },
+  "source_digest": "f8aef5241b21990de90db3fbe16718c130ccf3e03b1f63f00c3c330adca7dcd1",
+  "sources": {
+    "README.md": {
+      "sha256": "f8aef5241b21990de90db3fbe16718c130ccf3e03b1f63f00c3c330adca7dcd1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Source (note.tex, §1): D_n is the number of derangements of {1,…,n}\n-- (D_0 = 1 and D_1 = 0 hold automatically for this definition).\nnoncomputable def derangementCount (n : ℕ) : ℕ :=\n  Nat.card {σ : Equiv.Perm (Fin n) // ∀ x, σ x ≠ x}\n\n-- Source (note.tex, §1): for 2 ≤ k ≤ n, T(n,k) counts the derangements of\n-- {1,…,n} having no cycle of length k (`cycleType` lists cycle lengths ≥ 2).\nnoncomputable def A378495T (n k : ℕ) : ℕ :=\n  Nat.card {σ : Equiv.Perm (Fin n) // (∀ x, σ x ≠ x) ∧ k ∉ σ.cycleType}\n\ndef wishpool_target_prop : Prop :=\n  ∀ n k : ℕ, 2 ≤ k → k ≤ n → n < 2 * k →\n    ((derangementCount n : ℚ) - A378495T n k\n        = (n.choose k : ℚ) * ((k - 1).factorial : ℚ) * derangementCount (n - k)) ∧\n    ((derangementCount n : ℚ) - A378495T n k\n        = (n.factorial : ℚ) / ((k : ℚ) * ((n - k).factorial : ℚ)) * derangementCount (n - k))\n",
+    "state": "preparing",
+    "target_digest": "214c2d321ce4cbc2d2303b56cbda4c535e179b91a7fb8328de7dc0a190589e13"
+  },
+  "target_id": "proposition"
+}
