@@ -24,6 +24,30 @@
           "value": "只需一次对含长轮换的错排的计数,就能得到 $T(n,k)$ 表的最后几列,而两个差猜想正是关于这几列的。\n\n当 $2k>n$ 时,置换至多有一个 $k$-轮换。因此含 $k$-轮换的错排可这样计数:选出其 $k$ 个点,排成轮换有 $(k-1)!$ 种,其余 $n-k$ 个点做错排。$2k=n$ 的情形被排除,因为此时可能出现两个 $k$-轮换。"
         }
       },
+      "review": {
+        "boundary_cases": "$k=n$ included (gives $D_n-T(n,n)=(n-1)!$ using $D_0=1$); $k=n-1$ gives $0$ via $D_1=0$; $2k=n$ excluded (two $k$-cycles possible).",
+        "correspondence": {
+          "conclusion": "$D_n-T(n,k)=\\binom nk(k-1)!D_{n-k}=\\frac{n!}{k(n-k)!}D_{n-k}$.",
+          "correspondence": "`derangementCount n` counts fixed-point-free permutations of `Fin n`. It automatically gives D_0 = 1 (the empty permutation) and D_1 = 0, as the source stipulates, and T is defined as in c1. The hypotheses `2 ≤ k → k ≤ n → n < 2 * k` are exactly the Lemma's '2 ≤ k ≤ n and 2k > n'. Both displayed equalities are stated in ℚ: C(n,k)(k-1)! D_{n-k} and n!/(k (n-k)!) D_{n-k}, and the ℕ subtractions k-1 and n-k are exact under the hypotheses. Boundary cases k=n (via D_0) and k=n-1 (via D_1=0) fall under the hypotheses exactly as in the source. The case 2k=n is correctly excluded. The fields are accurate.",
+          "definitions": "$D_n$ is the number of derangements of $\\{1,\\dots,n\\}$ ($D_0=1$, $D_1=0$). $T(n,k)$ ($2\\le k\\le n$) is the number of derangements of $\\{1,\\dots,n\\}$ with no cycle of length $k$.",
+          "hypotheses": "$2\\le k\\le n$ and $2k>n$.",
+          "reviewer": "site-review-CVrPbm4t2N2DeuvrcgKBreW2dd3seRYvpAg_GBYQJeg",
+          "scope": "Original curated target direct-28c7b9585fa2b42fda576242 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Let $D_n$ be the number of derangements of $\\{1,\\dots,n\\}$ ($D_0=1$, $D_1=0$) and $T(n,k)$ the number of those with no cycle of length $k$. If $2\\le k\\le n$ and $2k>n$, then $D_n-T(n,k)=\\binom nk(k-1)!\\,D_{n-k}=\\frac{n!}{k\\,(n-k)!}D_{n-k}$."
+        },
+        "dependencies": "Elementary counting: a permutation of $n$ points has at most one $k$-cycle when $2k>n$.",
+        "domains": "$n,k$ natural numbers; identities are read in $\\mathbb{Q}$.",
+        "evidence": {
+          "audit_sha256": "db7aa8210218fbe09e7673cf0d024ad58dce02e9043e930d7ebd45e503954b86",
+          "owner_pull_request": 1,
+          "proposal_sha256": "331a9c375f38dd986fc3fcf20a0820fa6a4b38c59cb21db4e3f451b563d8ae2e"
+        },
+        "nonvacuity": "E.g. $n=5,k=3$: $D_5=44$, $T(5,3)=24$, and $\\binom53 2! D_2=20$ (source table).",
+        "preparer": "site-publication-252732418695697c4736f57da6a9ba4d072931ad",
+        "reviewer": "site-review-CVrPbm4t2N2DeuvrcgKBreW2dd3seRYvpAg_GBYQJeg",
+        "source_sha256": "f8aef5241b21990de90db3fbe16718c130ccf3e03b1f63f00c3c330adca7dcd1",
+        "target_digest": "214c2d321ce4cbc2d2303b56cbda4c535e179b91a7fb8328de7dc0a190589e13"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "252732418695697c4736f57da6a9ba4d072931ad",
         "sha256": "f8aef5241b21990de90db3fbe16718c130ccf3e03b1f63f00c3c330adca7dcd1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "214c2d321ce4cbc2d2303b56cbda4c535e179b91a7fb8328de7dc0a190589e13"
     }
   }
