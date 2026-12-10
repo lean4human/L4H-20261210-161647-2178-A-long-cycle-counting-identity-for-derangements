@@ -1,3 +1,19 @@
+# A long-cycle counting identity for derangements
+
+## Original statement
+
+Let $D_n$ be the number of derangements of $\{1,\dots,n\}$ ($D_0=1$, $D_1=0$) and $T(n,k)$ the number of those with no cycle of length $k$. If $2\le k\le n$ and $2k>n$, then $D_n-T(n,k)=\binom nk(k-1)!\,D_{n-k}=\frac{n!}{k\,(n-k)!}D_{n-k}$.
+
+## Source or original work
+
+The cited manuscript, version 3.
+
+## Definitions and assumptions
+
+$2\le k\le n$ and $2k>n$.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
