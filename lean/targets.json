@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-161647-2178-A-long-cycle-counting-identity-for-derangements",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $D_n$ be the number of derangements of $\\{1,\\dots,n\\}$ ($D_0=1$, $D_1=0$) and $T(n,k)$ the number of those with no cycle of length $k$. If $2\\le k\\le n$ and $2k>n$, then $D_n-T(n,k)=\\binom nk(k-1)!\\,D_{n-k}=\\frac{n!}{k\\,(n-k)!}D_{n-k}$.",
+          "title": "A long-cycle counting identity for derangements",
+          "value": "A single count of derangements containing a long cycle yields the last columns of the table of $T(n,k)$, which is what both difference conjectures concern.\n\nWhen $2k>n$ a permutation has at most one $k$-cycle. So one counts derangements containing a $k$-cycle by choosing its $k$ points, arranging them in $(k-1)!$ ways, and deranging the remaining $n-k$ points. The case $2k=n$ is excluded because two $k$-cycles are then possible."
+        },
+        "zh": {
+          "statement": "设 $D_n$ 为 $\\{1,\\dots,n\\}$ 的错排数($D_0=1$,$D_1=0$),$T(n,k)$ 为其中不含长度为 $k$ 的轮换的个数。若 $2\\le k\\le n$ 且 $2k>n$,则 $D_n-T(n,k)=\\binom nk(k-1)!\\,D_{n-k}=\\frac{n!}{k\\,(n-k)!}D_{n-k}$。",
+          "title": "错排的长轮换计数恒等式",
+          "value": "只需一次对含长轮换的错排的计数,就能得到 $T(n,k)$ 表的最后几列,而两个差猜想正是关于这几列的。\n\n当 $2k>n$ 时,置换至多有一个 $k$-轮换。因此含 $k$-轮换的错排可这样计数:选出其 $k$ 个点,排成轮换有 $(k-1)!$ 种,其余 $n-k$ 个点做错排。$2k=n$ 的情形被排除,因为此时可能出现两个 $k$-轮换。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 37–39, 80–84",
+        "path": "README.md",
+        "prior_credit": "Proved in this note by Haobo Ma and Wenlin Zhang, by direct cycle decomposition, following the approach the note attributes to Su and Kallat.",
+        "revision": "252732418695697c4736f57da6a9ba4d072931ad",
+        "sha256": "f8aef5241b21990de90db3fbe16718c130ccf3e03b1f63f00c3c330adca7dcd1"
+      },
+      "state": "preparing",
+      "target_digest": "214c2d321ce4cbc2d2303b56cbda4c535e179b91a7fb8328de7dc0a190589e13"
+    }
+  }
 }
